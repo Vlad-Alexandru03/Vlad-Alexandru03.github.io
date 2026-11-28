@@ -36,6 +36,8 @@ export const skills = {
       "Raspberry Pi",
       "IMU processing",
       "System integration",
+      "Zephyr RTOS",
+      "Microsoldering (embedded course)",
     ],
   },
   software: {
@@ -45,6 +47,7 @@ export const skills = {
 };
 export type SkillId = keyof typeof skills;
 export type ProjectId =
+  | "sorting-station"
   | "edge-fog"
   | "balancing-robot"
   | "bearguard"
@@ -66,6 +69,23 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "sorting-station",
+    title: "Zephyr object sorting station",
+    category: "EMBEDDED / ROBOTICS",
+    kind: "School project",
+    summary: "A tabletop conveyor sorter combining Zephyr motor control, YOLO object detection and an SO-101 robot arm.",
+    tags: ["Zephyr RTOS", "C", "Python", "YOLO", "PI control"],
+    context: "I built and wired a 3D-printed conveyor and integrated two Arduino UNO Q boards, a phone camera and a robot arm. The station sorts one part at a time using taught pickup and bin positions.",
+    contributions: [
+      "Wrote Zephyr C firmware for encoder-based PI speed control and local ultrasonic stopping.",
+      "Ran fine-tuned YOLO detection on Debian and coordinated the conveyor and SO-101 pick-and-place sequence with Python.",
+      "Built a local dashboard for inspection images, speed and sorting events; demonstrated one complete sorting cycle.",
+    ],
+    learning: "Bench tuning and on-rig commissioning helped me work through motor feedback, fresh camera frames and robot motion from measured joint positions.",
+    source: "https://github.com/Vlad-Alexandru03/zephyr-object-sorting-station",
+    flow: { caption: "Sorting sequence", steps: ["Stop conveyor", "Identify part", "Pick and place", "Restart conveyor"] },
+  },
   {
     id: "balancing-robot",
     title: "Self-balancing robot",
